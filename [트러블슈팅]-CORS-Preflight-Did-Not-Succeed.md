@@ -1,6 +1,6 @@
 ## ⚠️ 문제 발생
 
-[#35](../issues/35)
+[Daily1Hour/PickMe#35](https://github.com/Daily1Hour/PickMe/issues/35)
 
 ## 🔍 원인 분석
 
@@ -18,8 +18,9 @@ OPTIONS 요청은 인터셉터를 지나가게 설정
 ```java
 @Override
 public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+    // OPTIONS 요청은 인증 처리 생략
     if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-        return true; // OPTIONS 요청은 인증 처리 생략
+        return true;
     }
 
     // ...
